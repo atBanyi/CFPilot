@@ -197,6 +197,9 @@ func (c *Config) Validate() error {
 			return fmt.Errorf("mesh config: TCP 监听需填写地址和端口")
 		}
 	}
+	if _, _, err := net.SplitHostPort(c.Listen); err != nil {
+		return fmt.Errorf("mesh config: UDP 监听需填写地址和端口")
+	}
 	if c.VirtualIP == "" {
 		return fmt.Errorf("mesh config: VirtualIP 不能为空")
 	}
